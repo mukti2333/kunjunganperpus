@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Login Page - KunjunganPerpus')
+@section('title', 'Login Page - KunjunganPerpustakaan')
 
 @section('content')
 <div class="container">
@@ -19,7 +19,7 @@
                                     <div class="text-center">
                                         <h1 class="h4 text-gray-900 mb-4">Welcome To Login Page!</h1>
                                     </div>
-                                    <form method="POST" action="{{ route('login') }}"="user">
+                                    <form method="POST" action="{{ route('login.process') }}">
                                         @csrf
 
                                         <div class="form-group">

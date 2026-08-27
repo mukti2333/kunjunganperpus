@@ -1,9 +1,195 @@
-@import 'tailwindcss';
+ /* =========================================
+    KUNJUNGAN PERPUSTAKAAN
+    SIDEBAR PINK MUDA
+    ========================================= */
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+#accordionSidebar {
+    width: 250px !important;
+    min-height: 100vh;
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    background: #e3b4ca !important;
+    background-image: none !important;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   BRAND / LOGO
+   ========================================= */
+
+#accordionSidebar .sidebar-brand {
+    height: 235px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: #111 !important;
+    text-align: center;
+
+    padding: 20px 10px;
+}
+
+#accordionSidebar .sidebar-brand-icon {
+    font-size: 40px;
+    color: #000 !important;
+
+    margin-bottom: 10px;
+}
+
+#accordionSidebar .sidebar-brand-text {
+    font-size: 22px;
+    font-weight: 700;
+
+    color: #111 !important;
+
+    line-height: 1.3;
+}
+
+
+/* =========================================
+   GARIS PEMISAH
+   ========================================= */
+
+#accordionSidebar hr.sidebar-divider {
+    margin: 0 5px !important;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.9) !important;
+}
+
+
+/* =========================================
+   MENU SIDEBAR
+   ========================================= */
+
+#accordionSidebar .nav-item {
+    margin: 0 !important;
+}
+
+
+/* Link menu */
+#accordionSidebar .nav-link {
+    display: flex;
+    align-items: center;
+
+    min-height: 70px;
+
+    padding: 15px 30px;
+
+    color: #111 !important;
+
+    font-size: 16px;
+}
+
+
+/* Icon */
+#accordionSidebar .nav-link i,
+#accordionSidebar .nav-link svg {
+    width: 35px;
+
+    margin-right: 20px;
+
+    font-size: 25px;
+
+    color: #000 !important;
+}
+
+
+/* Text */
+#accordionSidebar .nav-link span {
+    color: #111 !important;
+}
+
+
+/* =========================================
+   MENU AKTIF
+   ========================================= */
+
+/* Pink tua dibuat FULL WIDTH */
+#accordionSidebar .nav-item.active {
+    background-color: #cf8db0 !important;
+
+    width: 100% !important;
+
+    margin: 0 !important;
+}
+
+
+/* Link menu aktif */
+#accordionSidebar .nav-item.active .nav-link {
+    background-color: #cf8db0 !important;
+
+    color: #111 !important;
+
+    width: 100% !important;
+
+    padding-left: 30px;
+}
+
+
+/* Hover */
+#accordionSidebar .nav-item:hover .nav-link {
+    background-color: #cf8db0 !important;
+
+    color: #111 !important;
+}
+
+
+/* =========================================
+   CONTENT
+   ========================================= */
+
+#content-wrapper {
+    margin-left: 250px !important;
+
+    width: calc(100% - 250px) !important;
+
+    min-height: 100vh;
+}
+
+#content {
+    width: 100%;
+
+    overflow-x: hidden;
+}
+
+
+/* Container */
+.container-fluid {
+    width: 100%;
+
+    padding: 30px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    #accordionSidebar {
+        width: 220px !important;
+    }
+
+    #content-wrapper {
+        margin-left: 220px !important;
+
+        width: calc(100% - 220px) !important;
+    }
+
+    #accordionSidebar .sidebar-brand-text {
+        font-size: 18px;
+    }
+
+    #accordionSidebar .nav-link {
+        padding: 15px 20px;
+    }
 }
