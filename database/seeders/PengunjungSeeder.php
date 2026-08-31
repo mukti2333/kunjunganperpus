@@ -2,16 +2,13 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Kunjungan;
 
-class PengunjungSeeder extends Seeder
+class KunjunganSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        Pengunjung::factory()->count(50)->create();
+        Kunjungan::factory()->count(50)->create();
     }
 }

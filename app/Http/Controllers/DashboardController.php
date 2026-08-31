@@ -1,21 +1,41 @@
-@extends('layouts.app')
+<?php
 
-@section('title', 'Dashboard Admin')
+namespace App\Http\Controllers;
 
-@section('content')
+use App\Models\Kunjungan;
+use Carbon\Carbon;
 
-<div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
-</div>
+class DashboardController extends Controller
+{
+    public function index()
+    {
+        $hariIni = Kunjungan::whereDate(
+            'tanggal_kunjungan',
+            Carbon::today()
+        )->count();
 
-<div class="card shadow mb-4">
-    <div class="card-body">
-        <h5>Selamat Datang, Administrator!</h5>
+        $mingguIni = Kunjungan::whereBetween(
+            'tanggal_kunjungan',
+            [
+                Carbon::now()->startOfWeek(),
+                Carbon::now()->endOfWeek()
+            ]
+        )->count();
 
-        <p class="mb-0">
-            Selamat datang di Sistem Kunjungan Perpustakaan.
-        </p>
-    </div>
-</div>
+        $bulanIni = Kunjungan::whereMonth(
+            'tanggal_kunjungan',
+            Carbon::now()->month
+        )
+        ->whereYear(
+            'tanggal_kunjungan',
+            Carbon::now()->year
+        )
+        ->count();
 
-@endsection
+        return view('admin.dashboard', compact(
+            'hariIni',
+            'mingguIni',
+            'bulanIni'
+        ));
+    }
+}

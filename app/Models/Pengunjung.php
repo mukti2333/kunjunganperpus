@@ -3,10 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Pengunjung extends Model
 {
-    protected $table = 'pengunjung';
+    use HasFactory;
+
+    protected $table = 'pengunjungs';
 
     protected $primaryKey = 'id_pengunjung';
 
@@ -18,6 +21,10 @@ class Pengunjung extends Model
 
     public function kunjungan()
     {
-        return $this->hasMany(Kunjungan::class, 'id_pengunjung', 'id_pengunjung');
+        return $this->hasMany(
+            Kunjungan::class,
+            'pengunjung_id',
+            'id_pengunjung'
+        );
     }
 }

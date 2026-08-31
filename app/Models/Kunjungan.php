@@ -3,21 +3,28 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Kunjungan extends Model
 {
-    protected $table = 'kunjungan';
+    use HasFactory;
+
+    protected $table = 'kunjungans';
 
     protected $primaryKey = 'id_kunjungan';
 
     protected $fillable = [
-        'id_pengunjung',
+        'pengunjung_id',
         'tanggal_kunjungan',
         'keperluan',
     ];
 
     public function pengunjung()
     {
-        return $this->belongsTo(Pengunjung::class, 'id_pengunjung', 'id_pengunjung');
+        return $this->belongsTo(
+            Pengunjung::class,
+            'pengunjung_id',
+            'id_pengunjung'
+        );
     }
 }
