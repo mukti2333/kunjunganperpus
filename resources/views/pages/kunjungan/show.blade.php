@@ -151,7 +151,7 @@
     }
 
     .detail-row:hover {
-        background-color: #fce4ec;
+        background-color: #fff;
         border-radius: 8px;
         margin: 0 -5px;
         padding-left: 20px;

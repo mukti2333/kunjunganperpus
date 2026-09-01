@@ -24,9 +24,7 @@
     <hr class="sidebar-divider">
 
 
-       <!-- ==================================================
-         DASHBOARD
-    ================================================== -->
+    <!-- DASHBOARD -->
 
     <li class="nav-item {{ request()->is('admin/dashboard') ? 'active' : '' }}">
 
@@ -42,32 +40,28 @@
     </li>
 
 
-    <!-- ==================================================
-         DATA KUNJUNGAN
-    ================================================== -->
+    <!-- DATA KUNJUNGAN -->
 
     <li class="nav-item {{ request()->routeIs('admin.kunjungan.*') ? 'active' : '' }}">
 
-    <a class="nav-link"
-       href="{{ route('admin.kunjungan.index') }}">
+        <a class="nav-link"
+           href="{{ route('admin.kunjungan.index') }}">
 
-        <i class="fas fa-fw fa-book"></i>
+            <i class="fas fa-fw fa-book"></i>
 
-        <span>Data Kunjungan</span>
+            <span>Data Kunjungan</span>
 
-    </a>
+        </a>
 
-</li>
+    </li>
 
 
-    <!-- ==================================================
-         ARSIP KUNJUNGAN
-    ================================================== -->
+    <!-- ARSIP KUNJUNGAN -->
 
-    <li class="nav-item {{ request()->is('admin/arsip*') ? 'active' : '' }}">
+    <li class="nav-item {{ request()->routeIs('admin.arsip.index') ? 'active' : '' }}">
 
         <a class="nav-link"
-           href="#">
+           href="{{ route('admin.arsip.index') }}">
 
             <i class="fas fa-table"></i>
 
@@ -78,9 +72,7 @@
     </li>
 
 
-    <!-- ==================================================
-         UBAH PROFILE
-    ================================================== -->
+    <!-- UBAH PROFILE -->
 
     <li class="nav-item {{ request()->is('admin/profile*') ? 'active' : '' }}">
 

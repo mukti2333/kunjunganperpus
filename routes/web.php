@@ -5,66 +5,110 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\KunjunganController;
 
 
-// LOGIN
+/*
+|--------------------------------------------------------------------------
+| HALAMAN UTAMA
+|--------------------------------------------------------------------------
+*/
 
 Route::get('/', function () {
+
+    return view('home');
+
+})->name('home');
+
+
+/*
+|--------------------------------------------------------------------------
+| FORM KUNJUNGAN
+|--------------------------------------------------------------------------
+*/
+
+Route::post('/kunjungan', [KunjunganController::class, 'store'])
+    ->name('kunjungan.store');
+
+
+/*
+|--------------------------------------------------------------------------
+| LOGIN
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/login', function () {
+
     return view('auth.login');
+
 })->name('login');
+
 
 Route::post('/login', [LoginController::class, 'login'])
     ->name('login.process');
 
 
-// LOGOUT
+/*
+|--------------------------------------------------------------------------
+| LOGOUT
+|--------------------------------------------------------------------------
+*/
 
 Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
 
 
-// ADMIN
+/*
+|--------------------------------------------------------------------------
+| ADMIN
+|--------------------------------------------------------------------------
+*/
 
-Route::middleware('auth')->prefix('admin')->group(function () {
-
-    // Dashboard
-
-    Route::get('/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('admin.dashboard');
-
-
-    // Data Kunjungan
-
-    Route::get('/kunjungan', [KunjunganController::class, 'index'])
-        ->name('admin.kunjungan.index');
+Route::middleware('auth')
+    ->prefix('admin')
+    ->group(function () {
 
 
-    // Tambah Kunjungan
+        /*
+        |--------------------------------------------------------------------------
+        | DASHBOARD
+        |--------------------------------------------------------------------------
+        */
 
-    Route::get('/kunjungan/create', [KunjunganController::class, 'create'])
-        ->name('admin.kunjungan.create');
-
-
-    // Simpan Kunjungan
-
-    Route::post('/kunjungan', [KunjunganController::class, 'store'])
-        ->name('admin.kunjungan.store');
+        Route::get('/dashboard', [KunjunganController::class, 'dashboard'])
+            ->name('admin.dashboard');
 
 
-    // Detail Kunjungan
+        /*
+        |--------------------------------------------------------------------------
+        | DATA KUNJUNGAN
+        |--------------------------------------------------------------------------
+        */
 
-    Route::get('/kunjungan/{id}', [KunjunganController::class, 'show'])
-        ->name('admin.kunjungan.show');
-
-
-    // Hapus Kunjungan
-
-    Route::delete('/kunjungan/{id}', [KunjunganController::class, 'destroy'])
-        ->name('admin.kunjungan.destroy');
+        Route::get('/kunjungan', [KunjunganController::class, 'index'])
+            ->name('admin.kunjungan.index');
 
 
-    // Arsip Kunjungan
+        Route::get('/kunjungan/create', [KunjunganController::class, 'create'])
+            ->name('admin.kunjungan.create');
 
-    Route::get('/arsip-kunjungan', [KunjunganController::class, 'arsip'])
-        ->name('admin.arsip.index');
 
-});
+        Route::post('/kunjungan', [KunjunganController::class, 'store'])
+            ->name('admin.kunjungan.store');
+
+
+        Route::get('/kunjungan/{id}', [KunjunganController::class, 'show'])
+            ->name('admin.kunjungan.show');
+
+
+        Route::delete('/kunjungan/{id}', [KunjunganController::class, 'destroy'])
+            ->name('admin.kunjungan.destroy');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | ARSIP KUNJUNGAN
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get('/arsip-kunjungan', [KunjunganController::class, 'arsip'])
+            ->name('admin.arsip.index');
+
+    });

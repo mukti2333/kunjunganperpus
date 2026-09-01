@@ -5,6 +5,7 @@
 @section('content')
 
 <style>
+
     /* ==================================================
        DASHBOARD
     ================================================== */
@@ -146,9 +147,9 @@
     }
 
 
-     
-       ///KETERANGAN GRAFIK///
-
+    /* ==================================================
+       KETERANGAN GRAFIK
+    ================================================== */
 
     .chart-card .text-muted {
         color: #555 !important;
@@ -162,6 +163,7 @@
     .chart-card hr {
         border-top: 1px solid #dfb4c8 !important;
     }
+
 </style>
 
 
@@ -197,7 +199,7 @@
         <div class="col-xl-6 col-md-6 mb-4">
 
             <div class="card dashboard-card h-100 py-2"
-                 onclick="alert('Total Kunjungan Hari Ini: 20 Orang')"
+                 onclick="alert('Total Kunjungan Hari Ini: {{ $totalHariIni }} Orang')"
                  style="cursor: pointer;">
 
                 <div class="card-body">
@@ -207,15 +209,11 @@
                         <div class="col mr-2">
 
                             <div class="dashboard-card-title mb-1">
-
                                 Total Kunjungan Hari Ini
-
                             </div>
 
                             <div class="dashboard-card-number">
-
-                                20 Orang
-
+                                {{ $totalHariIni }} Orang
                             </div>
 
                         </div>
@@ -236,12 +234,12 @@
         </div>
 
 
-        <!-- TOTAL BULAN INI -->
+        <!-- TOTAL MINGGU INI -->
 
         <div class="col-xl-6 col-md-6 mb-4">
 
             <div class="card dashboard-card h-100 py-2"
-                 onclick="alert('Total Kunjungan Bulan Ini: 95 Orang')"
+                 onclick="alert('Total Kunjungan Minggu Ini: {{ $totalMingguIni }} Orang')"
                  style="cursor: pointer;">
 
                 <div class="card-body">
@@ -251,15 +249,11 @@
                         <div class="col mr-2">
 
                             <div class="dashboard-card-title mb-1">
-
-                                Total Kunjungan Bulan Ini
-
+                                Total Kunjungan Minggu Ini
                             </div>
 
                             <div class="dashboard-card-number">
-
-                                95 Orang
-
+                                {{ $totalMingguIni }} Orang
                             </div>
 
                         </div>
@@ -267,7 +261,7 @@
 
                         <div class="col-auto">
 
-                            <i class="fas fa-calendar-alt dashboard-card-icon"></i>
+                            <i class="fas fa-calendar-week dashboard-card-icon"></i>
 
                         </div>
 
@@ -331,9 +325,9 @@
 
                             <small class="text-muted">
 
-                                <strong>X-axis:</strong>
+                                <strong>Sumbu X:</strong>
 
-                                Senin, Selasa, Rabu, Kamis, Jumat
+                                Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu
 
                             </small>
 
@@ -344,9 +338,9 @@
 
                             <small class="text-muted">
 
-                                <strong>Y-axis:</strong>
+                                <strong>Sumbu Y:</strong>
 
-                                0, 5, 10, 15, 20, 25
+                                Jumlah Pengunjung
 
                             </small>
 
@@ -364,6 +358,7 @@
     </div>
 
 </div>
+
 
 @endsection
 
@@ -450,12 +445,16 @@
 
             data: {
 
+                /* NAMA HARI INDONESIA */
+
                 labels: [
                     'Senin',
                     'Selasa',
                     'Rabu',
                     'Kamis',
-                    'Jumat'
+                    'Jumat',
+                    'Sabtu',
+                    'Minggu'
                 ],
 
 
@@ -463,13 +462,7 @@
 
                     label: 'Jumlah Kunjungan',
 
-                    data: [
-                        12,
-                        19,
-                        15,
-                        17,
-                        20
-                    ],
+                    data: @json($dataGrafik),
 
 
                     /* WARNA PINK */
@@ -517,11 +510,9 @@
 
                         beginAtZero: true,
 
-                        max: 25,
-
                         ticks: {
 
-                            stepSize: 5
+                            stepSize: 1
 
                         },
 

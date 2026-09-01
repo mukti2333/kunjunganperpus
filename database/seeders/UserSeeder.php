@@ -16,7 +16,7 @@ class UserSeeder extends Seeder
             ],
             [
                 'name' => 'Admin Perpustakaan',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('admin123'),
             ]
         );
     }

@@ -6,23 +6,22 @@
 
 <style>
 
-    /* =========================
-       RESET
-    ========================= */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
 
     html,
     body {
-        margin: 0;
-        padding: 0;
         width: 100%;
         min-height: 100%;
         font-family: Arial, sans-serif;
     }
 
 
-    /* =========================
-       BACKGROUND UNGU SATU LAPIS
-    ========================= */
+    /* BACKGROUND */
 
     .login-page {
         width: 100%;
@@ -31,25 +30,22 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
 
-        background: #b9a4ae;
+        background: #caa9b7;
 
-        padding: 25px 20px;
-
-        box-sizing: border-box;
+        padding: 35px;
     }
 
 
-    /* =========================
-       JUDUL
-    ========================= */
+    /* JUDUL */
 
     .brand {
         display: flex;
         justify-content: center;
         align-items: center;
 
-        gap: 25px;
+        gap: 28px;
 
         margin-bottom: 20px;
     }
@@ -58,70 +54,66 @@
     .brand-title {
         margin: 0;
 
-        font-size: 32px;
+        font-size: 30px;
         font-weight: bold;
+        letter-spacing: 1px;
 
-        color: #20252c;
+        color: #202124;
     }
 
 
     .brand-icon {
-        font-size: 65px;
+        font-size: 60px;
 
-        color: #2d4154;
+        color: #1d344b;
 
         line-height: 1;
     }
 
 
-    /* =========================
-       CARD CREAM
-    ========================= */
+    /* CARD LOGIN */
 
     .login-card {
-        width: 100%;
-        max-width: 650px;
+        width: 560px;
 
-        background: #f5f1e8;
+        background: #e5e1d4;
 
-        padding: 25px 55px 25px;
+        padding: 30px 65px;
 
-        border-radius: 35px;
+        border-radius: 25px;
 
         box-sizing: border-box;
     }
 
 
-    /* =========================
-       HEADER LOGIN
-    ========================= */
+    /* HEADER LOGIN */
 
     .login-header {
         display: flex;
         justify-content: center;
         align-items: center;
 
-        gap: 22px;
+        gap: 20px;
 
-        margin-bottom: 22px;
+        margin-bottom: 25px;
     }
 
 
     .login-user-icon {
-        width: 75px;
-        height: 75px;
+        width: 70px;
+        height: 70px;
 
         border-radius: 50%;
 
-        background: #000;
+        background: #202124;
 
         display: flex;
         justify-content: center;
         align-items: center;
 
-        color: white;
+        color: #e5e1d4;
 
-        font-size: 32px;
+        font-size: 30px;
 
         flex-shrink: 0;
     }
@@ -130,49 +122,45 @@
     .login-title {
         margin: 0;
 
-        font-size: 32px;
+        font-size: 30px;
         font-weight: bold;
 
-        color: #20252c;
+        color: #202124;
     }
 
 
-    /* =========================
-       FORM GROUP
-    ========================= */
+    /* FORM GROUP */
 
     .login-form-group {
-        margin-bottom: 16px;
+        margin-bottom: 15px;
     }
 
 
     .login-form-group label {
         display: block;
 
-        margin-bottom: 7px;
+        margin-bottom: 5px;
 
-        font-size: 21px;
+        font-size: 20px;
         font-weight: bold;
 
-        color: #20252c;
+        color: #25272b;
     }
 
 
-    /* =========================
-       INPUT
-    ========================= */
+    /* INPUT */
 
     .login-input-box {
         width: 100%;
-        height: 58px;
+        height: 45px;
 
         display: flex;
         align-items: center;
 
-        background: #ffffff;
+        background: #e4e2d8;
 
-        border: 1px solid #777;
-        border-radius: 15px;
+        border: 1.5px solid #333;
+        border-radius: 12px;
 
         box-sizing: border-box;
 
@@ -181,16 +169,16 @@
 
 
     .login-input-icon {
-        width: 65px;
-        min-width: 65px;
+        width: 55px;
+        min-width: 55px;
 
         display: flex;
         justify-content: center;
         align-items: center;
 
-        font-size: 25px;
+        font-size: 20px;
 
-        color: #26333f;
+        color: #d28ca8;
 
         pointer-events: none;
     }
@@ -207,190 +195,149 @@
 
         background: transparent !important;
 
-        padding: 0 15px;
+        padding: 0 15px 0 0;
 
-        font-size: 19px;
+        font-size: 15px;
+        font-weight: bold;
 
-        color: #26333f;
+        color: #25272b;
 
         box-shadow: none !important;
-
-        pointer-events: auto !important;
     }
 
 
-    .login-input:focus {
-        outline: none !important;
-        box-shadow: none !important;
+    .login-input::placeholder {
+        color: #858990;
+        opacity: 1;
     }
 
 
     .login-input-box:focus-within {
-        border: 2px solid #b27c94;
+        border-color: #c7839e;
     }
 
 
-    /* =========================
-       INGAT SAYA
-    ========================= */
+    /* INGAT SAYA */
 
     .remember-group {
         display: flex;
         align-items: center;
 
-        gap: 12px;
+        gap: 10px;
 
-        margin-top: 3px;
+        margin-top: 5px;
         margin-bottom: 18px;
     }
 
 
     .remember-group input {
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
 
         margin: 0;
 
         cursor: pointer;
+        accent-color: #bd7894;
     }
 
 
     .remember-group label {
         margin: 0;
 
-        font-size: 18px;
+        font-size: 17px;
 
-        color: #59616b;
+        color: #25272b;
 
         cursor: pointer;
     }
 
 
-    /* =========================
-       BUTTON LOGIN
-    ========================= */
+    /* BUTTON LOGIN */
 
     .btn-login {
         width: 100%;
-        height: 55px;
+        height: 48px;
 
         border: none;
+        border-radius: 15px;
 
-        border-radius: 17px;
+        background: #bd7894;
 
-        background: #b27c94;
-
-        color: #20252c;
+        color: #202124;
 
         font-size: 23px;
         font-weight: bold;
+        letter-spacing: 1px;
 
         cursor: pointer;
 
-        transition: 0.3s;
+        transition: 0.2s;
     }
 
 
     .btn-login:hover {
-        background: #9f687f;
-        color: white;
+        background: #aa6682;
+
+        transform: scale(1.01);
     }
 
 
-    /* =========================
-       ERROR
-    ========================= */
+    /* ERROR */
 
     .invalid-feedback {
         margin-top: 5px;
-        font-size: 14px;
+
+        font-size: 13px;
+
+        color: #d9534f;
     }
 
 
-    /* =========================
-       TABLET
-    ========================= */
+    /* RESPONSIVE */
 
-    @media (max-width: 768px) {
+    @media (max-width: 600px) {
 
         .login-page {
-            padding: 25px 15px;
+            padding: 20px 15px;
         }
 
-        .brand-title {
-            font-size: 25px;
-        }
-
-        .brand-icon {
-            font-size: 52px;
-        }
-
-        .login-card {
-            max-width: 580px;
-
-            padding: 25px 40px;
-
-            border-radius: 30px;
-        }
-
-        .login-title {
-            font-size: 28px;
-        }
-
-    }
-
-
-    /* =========================
-       HP
-    ========================= */
-
-    @media (max-width: 500px) {
-
-        .login-page {
-            padding: 20px 12px;
-        }
 
         .brand {
-            gap: 10px;
+            gap: 12px;
 
             margin-bottom: 20px;
         }
 
+
         .brand-title {
-            font-size: 18px;
+            font-size: 20px;
         }
+
 
         .brand-icon {
-            font-size: 38px;
+            font-size: 40px;
         }
+
 
         .login-card {
+            width: 100%;
+
             padding: 25px 20px;
 
-            border-radius: 25px;
+            border-radius: 20px;
         }
 
-        .login-header {
-            gap: 15px;
-        }
-
-        .login-user-icon {
-            width: 65px;
-            height: 65px;
-
-            font-size: 28px;
-        }
 
         .login-title {
-            font-size: 23px;
+            font-size: 24px;
         }
 
-        .login-form-group label {
-            font-size: 18px;
-        }
 
-        .login-input {
-            font-size: 16px;
+        .login-user-icon {
+            width: 60px;
+            height: 60px;
+
+            font-size: 25px;
         }
 
     }
@@ -400,16 +347,20 @@
 
 <div class="login-page">
 
-    <!-- JUDUL WEBSITE -->
+
+    {{-- JUDUL WEBSITE --}}
+
     <div class="brand">
 
         <h2 class="brand-title">
             Kunjungan
         </h2>
 
+
         <div class="brand-icon">
             <i class="fas fa-book-open"></i>
         </div>
+
 
         <h2 class="brand-title">
             Perpustakaan
@@ -418,16 +369,19 @@
     </div>
 
 
-    <!-- CARD LOGIN -->
+    {{-- CARD LOGIN --}}
+
     <div class="login-card">
 
 
-        <!-- HEADER LOGIN -->
+        {{-- HEADER LOGIN --}}
+
         <div class="login-header">
 
             <div class="login-user-icon">
                 <i class="fas fa-user"></i>
             </div>
+
 
             <h1 class="login-title">
                 Login Admin
@@ -436,24 +390,28 @@
         </div>
 
 
-        <!-- FORM LOGIN -->
+        {{-- FORM LOGIN --}}
+
         <form method="POST" action="{{ route('login.process') }}">
 
             @csrf
 
 
-            <!-- EMAIL -->
+            {{-- EMAIL --}}
+
             <div class="login-form-group">
 
                 <label for="email">
                     Email
                 </label>
 
+
                 <div class="login-input-box">
 
                     <div class="login-input-icon">
                         <i class="far fa-envelope"></i>
                     </div>
+
 
                     <input
                         type="email"
@@ -468,27 +426,33 @@
 
                 </div>
 
+
                 @error('email')
+
                     <div class="invalid-feedback d-block">
                         {{ $message }}
                     </div>
+
                 @enderror
 
             </div>
 
 
-            <!-- PASSWORD -->
+            {{-- PASSWORD --}}
+
             <div class="login-form-group">
 
                 <label for="password">
                     Password
                 </label>
 
+
                 <div class="login-input-box">
 
                     <div class="login-input-icon">
                         <i class="fas fa-lock"></i>
                     </div>
+
 
                     <input
                         type="password"
@@ -502,16 +466,20 @@
 
                 </div>
 
+
                 @error('password')
+
                     <div class="invalid-feedback d-block">
                         {{ $message }}
                     </div>
+
                 @enderror
 
             </div>
 
 
-            <!-- INGAT SAYA -->
+            {{-- INGAT SAYA --}}
+
             <div class="remember-group">
 
                 <input
@@ -521,6 +489,7 @@
                     {{ old('remember') ? 'checked' : '' }}
                 >
 
+
                 <label for="remember">
                     Ingat saya
                 </label>
@@ -528,10 +497,12 @@
             </div>
 
 
-            <!-- BUTTON LOGIN -->
+            {{-- BUTTON LOGIN --}}
+
             <button type="submit" class="btn-login">
                 Login
             </button>
+
 
         </form>
 
