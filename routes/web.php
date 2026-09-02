@@ -3,13 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\KunjunganController;
+use App\Http\Controllers\ProfileController;
 
-
-/*
-|--------------------------------------------------------------------------
-| HALAMAN UTAMA
-|--------------------------------------------------------------------------
-*/
 
 Route::get('/', function () {
 
@@ -18,21 +13,9 @@ Route::get('/', function () {
 })->name('home');
 
 
-/*
-|--------------------------------------------------------------------------
-| FORM KUNJUNGAN
-|--------------------------------------------------------------------------
-*/
-
 Route::post('/kunjungan', [KunjunganController::class, 'store'])
     ->name('kunjungan.store');
 
-
-/*
-|--------------------------------------------------------------------------
-| LOGIN
-|--------------------------------------------------------------------------
-*/
 
 Route::get('/login', function () {
 
@@ -45,42 +28,17 @@ Route::post('/login', [LoginController::class, 'login'])
     ->name('login.process');
 
 
-/*
-|--------------------------------------------------------------------------
-| LOGOUT
-|--------------------------------------------------------------------------
-*/
-
 Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
 
-
-/*
-|--------------------------------------------------------------------------
-| ADMIN
-|--------------------------------------------------------------------------
-*/
 
 Route::middleware('auth')
     ->prefix('admin')
     ->group(function () {
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | DASHBOARD
-        |--------------------------------------------------------------------------
-        */
-
         Route::get('/dashboard', [KunjunganController::class, 'dashboard'])
             ->name('admin.dashboard');
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | DATA KUNJUNGAN
-        |--------------------------------------------------------------------------
-        */
 
         Route::get('/kunjungan', [KunjunganController::class, 'index'])
             ->name('admin.kunjungan.index');
@@ -102,13 +60,23 @@ Route::middleware('auth')
             ->name('admin.kunjungan.destroy');
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | ARSIP KUNJUNGAN
-        |--------------------------------------------------------------------------
-        */
-
         Route::get('/arsip-kunjungan', [KunjunganController::class, 'arsip'])
             ->name('admin.arsip.index');
+
+
+        Route::get('/arsip-kunjungan/{tahun}/{bulan}', [KunjunganController::class, 'arsipShow'])
+            ->name('admin.arsip.show');
+
+
+        Route::get('/arsip-kunjungan/{tahun}/{bulan}/daftar', [KunjunganController::class, 'arsipDaftar'])
+            ->name('admin.arsip.daftar');
+
+
+        Route::get('/profile', [ProfileController::class, 'edit'])
+            ->name('admin.profile.edit');
+
+
+        Route::put('/profile', [ProfileController::class, 'update'])
+            ->name('admin.profile.update');
 
     });

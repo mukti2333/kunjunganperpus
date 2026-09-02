@@ -1,8 +1,4 @@
-<!-- SIDEBAR -->
-
 <ul class="navbar-nav sidebar sidebar-light accordion" id="accordionSidebar">
-
-    <!-- SIDEBAR BRAND -->
 
     <a class="sidebar-brand d-flex align-items-center justify-content-center"
        href="{{ route('admin.dashboard') }}">
@@ -19,12 +15,8 @@
     </a>
 
 
-    <!-- GARIS PEMBATAS -->
-
     <hr class="sidebar-divider">
 
-
-    <!-- DASHBOARD -->
 
     <li class="nav-item {{ request()->is('admin/dashboard') ? 'active' : '' }}">
 
@@ -40,8 +32,6 @@
     </li>
 
 
-    <!-- DATA KUNJUNGAN -->
-
     <li class="nav-item {{ request()->routeIs('admin.kunjungan.*') ? 'active' : '' }}">
 
         <a class="nav-link"
@@ -56,9 +46,7 @@
     </li>
 
 
-    <!-- ARSIP KUNJUNGAN -->
-
-    <li class="nav-item {{ request()->routeIs('admin.arsip.index') ? 'active' : '' }}">
+    <li class="nav-item {{ request()->routeIs('admin.arsip.*') ? 'active' : '' }}">
 
         <a class="nav-link"
            href="{{ route('admin.arsip.index') }}">
@@ -72,12 +60,10 @@
     </li>
 
 
-    <!-- UBAH PROFILE -->
-
     <li class="nav-item {{ request()->is('admin/profile*') ? 'active' : '' }}">
 
         <a class="nav-link"
-           href="#">
+           href="{{ route('admin.profile.edit') }}">
 
             <i class="fas fa-user"></i>
 
@@ -88,79 +74,32 @@
     </li>
 
 
-    <!-- LOGOUT -->
-
     <li class="nav-item">
 
-        <a class="nav-link"
-           href="javascript:void(0)"
-           onclick="confirmLogout()">
+        <button type="button"
+                id="btnLogout"
+                class="nav-link logout-button">
 
             <i class="fas fa-fw fa-sign-out-alt"></i>
 
             <span>Logout</span>
 
-        </a>
+        </button>
 
     </li>
-
-
-    <!-- FORM LOGOUT -->
-
-    <form id="logout-form"
-          action="{{ route('logout') }}"
-          method="POST"
-          class="d-none">
-
-        @csrf
-
-    </form>
 
 </ul>
 
 
-<!-- SWEETALERT LOGOUT -->
+<form id="logout-form"
+      action="{{ route('logout') }}"
+      method="POST"
+      style="display: none;">
 
-<script>
+    @csrf
 
-    function confirmLogout() {
+</form>
 
-        Swal.fire({
-
-            title: 'Logout',
-
-            text: 'Apakah anda yakin ingin keluar?',
-
-            icon: 'warning',
-
-            showCancelButton: true,
-
-            confirmButtonColor: '#d9534f',
-
-            cancelButtonColor: '#bdbdbd',
-
-            confirmButtonText: 'Ya, Logout',
-
-            cancelButtonText: 'Batal',
-
-            reverseButtons: true
-
-        }).then((result) => {
-
-            if (result.isConfirmed) {
-
-                document.getElementById('logout-form').submit();
-
-            }
-
-        });
-
-    }
-
-</script>
-
-
-<!-- CSS SIDEBAR -->
 
 <style>
 
@@ -207,9 +146,9 @@
 
         justify-content: center !important;
 
-        text-decoration: none !important;
-
         box-sizing: border-box !important;
+
+        text-decoration: none !important;
 
     }
 
@@ -312,7 +251,7 @@
 
         border-radius: 0 !important;
 
-        transition: background-color 0.2s ease !important;
+        cursor: pointer !important;
 
     }
 
@@ -347,8 +286,6 @@
     }
 
 
-    /* MENU AKTIF */
-
     #accordionSidebar .nav-item.active > .nav-link {
 
         background-color: #d18eae !important;
@@ -369,17 +306,6 @@
     }
 
 
-    /* MENU TIDAK AKTIF */
-
-    #accordionSidebar .nav-item:not(.active) > .nav-link {
-
-        background-color: transparent !important;
-
-    }
-
-
-    /* HOVER */
-
     #accordionSidebar .nav-item:not(.active) > .nav-link:hover {
 
         background-color: #d18eae !important;
@@ -394,6 +320,47 @@
     #accordionSidebar .nav-item:not(.active) > .nav-link:hover span {
 
         color: #000 !important;
+
+    }
+
+
+    .logout-button {
+
+        border: none !important;
+
+        outline: none !important;
+
+        appearance: none !important;
+
+        -webkit-appearance: none !important;
+
+        font-family: inherit !important;
+
+        text-align: left !important;
+
+        cursor: pointer !important;
+
+        pointer-events: auto !important;
+
+        position: relative !important;
+
+        z-index: 999999 !important;
+
+    }
+
+
+    .logout-button:hover {
+
+        background-color: #d18eae !important;
+
+    }
+
+
+    .logout-button i,
+
+    .logout-button span {
+
+        pointer-events: none !important;
 
     }
 
@@ -438,3 +405,60 @@
     }
 
 </style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const btnLogout = document.getElementById('btnLogout');
+
+        const logoutForm = document.getElementById('logout-form');
+
+
+        if (btnLogout && logoutForm) {
+
+            btnLogout.addEventListener('click', function () {
+
+                Swal.fire({
+
+                    title: 'Logout',
+
+                    text: 'Apakah anda yakin ingin keluar?',
+
+                    icon: 'warning',
+
+                    showCancelButton: true,
+
+                    confirmButtonColor: '#d9534f',
+
+                    cancelButtonColor: '#bdbdbd',
+
+                    confirmButtonText: 'Ya, Logout',
+
+                    cancelButtonText: 'Batal',
+
+                    reverseButtons: true,
+
+                    allowOutsideClick: false
+
+                }).then(function (result) {
+
+                    if (result.isConfirmed) {
+
+                        logoutForm.submit();
+
+                    }
+
+                });
+
+            });
+
+        }
+
+    });
+
+</script>

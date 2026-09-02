@@ -21,8 +21,6 @@
     }
 
 
-    /* BACKGROUND */
-
     .login-page {
         width: 100%;
         min-height: 100vh;
@@ -37,8 +35,6 @@
         padding: 35px;
     }
 
-
-    /* JUDUL */
 
     .brand {
         display: flex;
@@ -71,8 +67,6 @@
     }
 
 
-    /* CARD LOGIN */
-
     .login-card {
         width: 560px;
 
@@ -85,8 +79,6 @@
         box-sizing: border-box;
     }
 
-
-    /* HEADER LOGIN */
 
     .login-header {
         display: flex;
@@ -129,8 +121,6 @@
     }
 
 
-    /* FORM GROUP */
-
     .login-form-group {
         margin-bottom: 15px;
     }
@@ -148,8 +138,6 @@
     }
 
 
-    /* INPUT */
-
     .login-input-box {
         width: 100%;
         height: 45px;
@@ -159,7 +147,8 @@
 
         background: #e4e2d8;
 
-        border: 1.5px solid #333;
+        border: 1.5px solid #d28ca8;
+
         border-radius: 12px;
 
         box-sizing: border-box;
@@ -171,6 +160,7 @@
     .login-input-icon {
         width: 55px;
         min-width: 55px;
+        height: 100%;
 
         display: flex;
         justify-content: center;
@@ -179,6 +169,8 @@
         font-size: 20px;
 
         color: #d28ca8;
+
+        background: transparent;
 
         pointer-events: none;
     }
@@ -208,12 +200,47 @@
 
     .login-input::placeholder {
         color: #858990;
+
         opacity: 1;
+    }
+
+
+    .login-input:focus {
+        border: none !important;
+
+        outline: none !important;
+
+        background: transparent !important;
+
+        box-shadow: none !important;
     }
 
 
     .login-input-box:focus-within {
         border-color: #c7839e;
+
+        background: #e4e2d8;
+    }
+
+
+    /* MENGHILANGKAN WARNA BAWAAN AUTOFILL CHROME */
+
+    .login-input:-webkit-autofill,
+    .login-input:-webkit-autofill:hover,
+    .login-input:-webkit-autofill:focus,
+    .login-input:-webkit-autofill:active {
+
+        -webkit-box-shadow: 0 0 0 1000px #e4e2d8 inset !important;
+
+        box-shadow: 0 0 0 1000px #e4e2d8 inset !important;
+
+        -webkit-text-fill-color: #25272b !important;
+
+        caret-color: #25272b !important;
+
+        background-color: #e4e2d8 !important;
+
+        transition: background-color 5000s ease-in-out 0s;
     }
 
 
@@ -226,6 +253,7 @@
         gap: 10px;
 
         margin-top: 5px;
+
         margin-bottom: 18px;
     }
 
@@ -237,6 +265,7 @@
         margin: 0;
 
         cursor: pointer;
+
         accent-color: #bd7894;
     }
 
@@ -259,6 +288,7 @@
         height: 48px;
 
         border: none;
+
         border-radius: 15px;
 
         background: #bd7894;
@@ -266,7 +296,9 @@
         color: #202124;
 
         font-size: 23px;
+
         font-weight: bold;
+
         letter-spacing: 1px;
 
         cursor: pointer;
@@ -348,8 +380,6 @@
 <div class="login-page">
 
 
-    {{-- JUDUL WEBSITE --}}
-
     <div class="brand">
 
         <h2 class="brand-title">
@@ -369,12 +399,8 @@
     </div>
 
 
-    {{-- CARD LOGIN --}}
-
     <div class="login-card">
 
-
-        {{-- HEADER LOGIN --}}
 
         <div class="login-header">
 
@@ -390,14 +416,10 @@
         </div>
 
 
-        {{-- FORM LOGIN --}}
-
         <form method="POST" action="{{ route('login.process') }}">
 
             @csrf
 
-
-            {{-- EMAIL --}}
 
             <div class="login-form-group">
 
@@ -438,8 +460,6 @@
             </div>
 
 
-            {{-- PASSWORD --}}
-
             <div class="login-form-group">
 
                 <label for="password">
@@ -478,8 +498,6 @@
             </div>
 
 
-            {{-- INGAT SAYA --}}
-
             <div class="remember-group">
 
                 <input
@@ -496,8 +514,6 @@
 
             </div>
 
-
-            {{-- BUTTON LOGIN --}}
 
             <button type="submit" class="btn-login">
                 Login

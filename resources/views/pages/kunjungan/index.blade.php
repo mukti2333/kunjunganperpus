@@ -25,7 +25,6 @@
     </div>
 
 
-
     <div class="card shadow-sm border-0">
 
         <div class="card-body">
@@ -63,69 +62,46 @@
                     </thead>
 
 
-
                     <tbody>
 
 
                         @forelse ($kunjungan as $item)
 
-
                             <tr>
 
-
                                 <td>
-
                                     {{ $loop->iteration }}
-
                                 </td>
 
 
-
                                 <td>
-
                                     {{ $item->pengunjung->nisn_nip ?? '-' }}
-
                                 </td>
 
 
-
                                 <td>
-
                                     {{ $item->pengunjung->nama ?? '-' }}
-
                                 </td>
 
 
-
                                 <td>
-
                                     {{ $item->pengunjung->kelas_jabatan ?? '-' }}
-
                                 </td>
 
 
-
                                 <td>
-
                                     {{ \Carbon\Carbon::parse($item->tanggal_kunjungan)->format('M d, Y') }}
-
                                 </td>
 
 
-
                                 <td>
-
                                     {{ $item->keperluan ?? '-' }}
-
                                 </td>
 
 
-
                                 <td>
-
 
                                     <div class="d-flex justify-content-center align-items-center">
-
 
                                         <a
                                             href="{{ route('admin.kunjungan.show', encrypt($item->id_kunjungan)) }}"
@@ -135,7 +111,6 @@
                                             <i class="fas fa-search"></i>
 
                                         </a>
-
 
 
                                         <button
@@ -148,30 +123,22 @@
 
                                         </button>
 
-
                                     </div>
-
 
                                 </td>
 
-
                             </tr>
 
-
                         @empty
-
 
                             <tr>
 
                                 <td colspan="7" class="text-center py-4">
 
-
                                     <i
                                         class="fas fa-info-circle text-muted mb-2 d-block"
                                         style="font-size: 24px;">
-
                                     </i>
-
 
                                     <span class="text-muted">
 
@@ -179,17 +146,14 @@
 
                                     </span>
 
-
                                 </td>
 
                             </tr>
-
 
                         @endforelse
 
 
                     </tbody>
-
 
                 </table>
 
@@ -199,12 +163,10 @@
 
         </div>
 
-
     </div>
 
 
 </div>
-
 
 
 <form
@@ -235,26 +197,20 @@
 
 
     h1 {
-
         font-size: 24px;
-
     }
-
 
 
     h1 small {
-
         font-weight: 400;
-
     }
-
 
 
     .datatable thead th {
 
-        background-color: #e1b9ca;
+        background-color: #e1b9ca !important;
 
-        color: #000000;
+        color: #000000 !important;
 
         font-weight: 600;
 
@@ -265,7 +221,6 @@
     }
 
 
-
     .datatable tbody td {
 
         vertical-align: middle;
@@ -274,9 +229,47 @@
 
         color: #000000 !important;
 
+        background-color: #ffffff !important;
+
     }
 
 
+    /* =========================
+       BARIS TABEL
+    ========================= */
+
+    .datatable tbody tr {
+
+        cursor: pointer !important;
+
+    }
+
+
+    /* SAAT MOUSE DIARAHKAN */
+
+    .datatable tbody tr:hover > td {
+
+        background-color: #d3d3d3 !important;
+
+        color: #000000 !important;
+
+    }
+
+
+    /* SAAT BARIS DIKLIK */
+
+    .datatable tbody tr.selected > td {
+
+        background-color: #d3d3d3 !important;
+
+        color: #000000 !important;
+
+    }
+
+
+    /* =========================
+       NOMOR DAN AKSI
+    ========================= */
 
     .datatable th:first-child,
     .datatable td:first-child {
@@ -284,7 +277,6 @@
         text-align: center;
 
     }
-
 
 
     .datatable th:last-child,
@@ -295,7 +287,6 @@
     }
 
 
-
     .card {
 
         border-radius: 8px;
@@ -303,6 +294,9 @@
     }
 
 
+    /* =========================
+       SEARCH
+    ========================= */
 
     .dataTables_filter {
 
@@ -311,13 +305,11 @@
     }
 
 
-
     .dataTables_filter label {
 
         position: relative;
 
     }
-
 
 
     .dataTables_filter input {
@@ -343,7 +335,6 @@
     }
 
 
-
     .dataTables_filter input:focus {
 
         outline: none !important;
@@ -353,7 +344,6 @@
         border-color: #777 !important;
 
     }
-
 
 
     .dataTables_filter label::after {
@@ -381,6 +371,9 @@
     }
 
 
+    /* =========================
+       PAGINATION
+    ========================= */
 
     .page-item.active .page-link {
 
@@ -393,7 +386,6 @@
     }
 
 
-
     .page-link {
 
         color: #000;
@@ -401,13 +393,15 @@
     }
 
 
+    /* =========================
+       ICON AKSI
+    ========================= */
 
     .datatable tbody td .fas {
 
         color: #000000 !important;
 
     }
-
 
 
     .btn-aksi {
@@ -431,7 +425,6 @@
     }
 
 
-
     .btn-aksi:hover {
 
         color: #555555 !important;
@@ -441,7 +434,6 @@
         text-decoration: none !important;
 
     }
-
 
 
     .btn-aksi:focus,
@@ -461,7 +453,6 @@
     }
 
 
-
     .btn-aksi:visited {
 
         color: #000000 !important;
@@ -469,13 +460,11 @@
     }
 
 
-
     .btn-link {
 
         background-color: transparent !important;
 
     }
-
 
 
     .btn-link:focus,
@@ -505,6 +494,7 @@
 
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 
+
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap4.min.js"></script>
 
 
@@ -520,30 +510,21 @@
 
         let table = $('.datatable').DataTable({
 
-
             ordering: false,
-
 
             language: {
 
-
                 search: "",
-
 
                 searchPlaceholder: "Cari NIP/NISN, Nama...",
 
-
                 lengthMenu: "Tampilkan _MENU_ data",
-
 
                 zeroRecords: "Data tidak ditemukan",
 
-
                 info: "Showing _START_ to _END_ of _TOTAL_ entries",
 
-
                 infoEmpty: "Tidak ada data",
-
 
                 paginate: {
 
@@ -558,17 +539,38 @@
         });
 
 
-
         $('.dataTables_filter input').on('input', function () {
-
 
             table
                 .search($(this).val())
                 .draw();
 
-
         });
 
+
+        /* =========================
+           KLIK BARIS
+        ========================= */
+
+        $('.datatable tbody').on('click', 'tr', function (event) {
+
+
+            /* Jangan pilih baris saat klik tombol aksi */
+
+            if ($(event.target).closest('.btn-aksi').length) {
+
+                return;
+
+            }
+
+
+            $('.datatable tbody tr').removeClass('selected');
+
+
+            $(this).addClass('selected');
+
+
+        });
 
     });
 
@@ -579,30 +581,21 @@
 
         Swal.fire({
 
-
             title: 'Hapus Data?',
-
 
             text: 'Data kunjungan yang dihapus tidak dapat dikembalikan!',
 
-
             icon: 'warning',
-
 
             showCancelButton: true,
 
-
             confirmButtonColor: '#bd7894',
-
 
             cancelButtonColor: '#777777',
 
-
             confirmButtonText: 'Ya, Hapus',
 
-
             cancelButtonText: 'Batal'
-
 
         }).then((result) => {
 
@@ -618,12 +611,9 @@
 
                 form.submit();
 
-
             }
 
-
         });
-
 
     }
 
@@ -637,27 +627,19 @@
 
 <script>
 
-
     Swal.fire({
-
 
         title: 'Berhasil!',
 
-
         text: "{{ Session::get('success') }}",
-
 
         icon: 'success',
 
-
         timer: 2000,
-
 
         showConfirmButton: false
 
-
     });
-
 
 </script>
 

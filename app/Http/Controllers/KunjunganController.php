@@ -18,6 +18,7 @@ class KunjunganController extends Controller
 
         $awalMinggu = now()->startOfWeek();
 
+
         $akhirMinggu = now()->endOfWeek();
 
 
@@ -30,28 +31,31 @@ class KunjunganController extends Controller
         )->count();
 
 
-        $hariIni = now()->startOfDay();
+        $labels = [
+            'Senin',
+            'Selasa',
+            'Rabu',
+            'Kamis',
+            'Jumat',
+            'Sabtu',
+            'Minggu'
+        ];
 
-
-        $labels = [];
 
         $dataGrafik = [];
 
 
-        for (
-            $tanggal = $awalMinggu->copy();
-            $tanggal->lte($hariIni);
-            $tanggal->addDay()
-        ) {
+        for ($i = 0; $i < 7; $i++) {
 
-            $labels[] = $tanggal->translatedFormat('l');
+            $tanggal = $awalMinggu
+                ->copy()
+                ->addDays($i);
 
 
             $dataGrafik[] = Kunjungan::whereDate(
                 'tanggal_kunjungan',
                 $tanggal->toDateString()
             )->count();
-
         }
 
 
@@ -90,7 +94,9 @@ class KunjunganController extends Controller
 
     public function create()
     {
-        return view('pages.kunjungan.create');
+        return view(
+            'pages.kunjungan.create'
+        );
     }
 
 
@@ -185,7 +191,121 @@ class KunjunganController extends Controller
 
     public function arsip()
     {
-        $kunjungan = Kunjungan::with('pengunjung')
+        $tahun = request(
+            'tahun',
+            now()->year
+        );
+
+
+        $tahunTersedia = Kunjungan::selectRaw(
+            'YEAR(tanggal_kunjungan) as tahun'
+        )
+            ->distinct()
+            ->orderBy(
+                'tahun',
+                'desc'
+            )
+            ->pluck('tahun');
+
+
+        $kunjunganTahun = Kunjungan::whereYear(
+            'tanggal_kunjungan',
+            $tahun
+        )->get();
+
+
+        $totalKunjungan = $kunjunganTahun->count();
+
+
+        $namaBulan = [
+            1 => 'Januari',
+            2 => 'Februari',
+            3 => 'Maret',
+            4 => 'April',
+            5 => 'Mei',
+            6 => 'Juni',
+            7 => 'Juli',
+            8 => 'Agustus',
+            9 => 'September',
+            10 => 'Oktober',
+            11 => 'November',
+            12 => 'Desember',
+        ];
+
+
+        $arsips = $kunjunganTahun
+            ->groupBy(function ($item) {
+
+                return date(
+                    'n',
+                    strtotime(
+                        $item->tanggal_kunjungan
+                    )
+                );
+            })
+            ->map(function (
+                $items,
+                $bulan
+            ) use ($tahun) {
+
+                return (object) [
+
+                    'bulan' => $bulan,
+
+                    'tahun' => $tahun,
+
+                    'total_pengunjung' => $items->count(),
+
+                ];
+            })
+            ->sortBy('bulan')
+            ->values();
+
+
+        $bulanTerakhir = 'Belum ada data';
+
+
+        if ($arsips->count() > 0) {
+
+            $bulanTertinggi = $arsips
+                ->sortByDesc(
+                    'total_pengunjung'
+                )
+                ->first();
+
+
+            $bulanTerakhir =
+                $namaBulan[
+                    $bulanTertinggi->bulan
+                ];
+        }
+
+
+        return view(
+            'pages.arsip.index',
+            compact(
+                'tahun',
+                'tahunTersedia',
+                'totalKunjungan',
+                'bulanTerakhir',
+                'arsips',
+                'namaBulan'
+            )
+        );
+    }
+
+
+    public function arsipShow($tahun, $bulan)
+    {
+        $kunjungans = Kunjungan::with('pengunjung')
+            ->whereYear(
+                'tanggal_kunjungan',
+                $tahun
+            )
+            ->whereMonth(
+                'tanggal_kunjungan',
+                $bulan
+            )
             ->orderBy(
                 'tanggal_kunjungan',
                 'desc'
@@ -193,9 +313,117 @@ class KunjunganController extends Controller
             ->get();
 
 
+        $namaBulan = [
+            1 => 'Januari',
+            2 => 'Februari',
+            3 => 'Maret',
+            4 => 'April',
+            5 => 'Mei',
+            6 => 'Juni',
+            7 => 'Juli',
+            8 => 'Agustus',
+            9 => 'September',
+            10 => 'Oktober',
+            11 => 'November',
+            12 => 'Desember',
+        ];
+
+
+        $totalPengunjung = $kunjungans->count();
+
+
+        $dataPengunjung = $kunjungans
+            ->groupBy('pengunjung_id');
+
+
+        $pengunjungTerbanyak = $dataPengunjung
+            ->sortByDesc(function ($items) {
+
+                return $items->count();
+
+            })
+            ->first();
+
+
+        if ($pengunjungTerbanyak) {
+
+            $namaPengunjungTerbanyak =
+                $pengunjungTerbanyak
+                    ->first()
+                    ->pengunjung
+                    ->nama ?? '-';
+
+        } else {
+
+            $namaPengunjungTerbanyak = '-';
+
+        }
+
+
         return view(
-            'pages.arsip.index',
-            compact('kunjungan')
+            'pages.arsip.show',
+            compact(
+                'tahun',
+                'bulan',
+                'namaBulan',
+                'totalPengunjung',
+                'namaPengunjungTerbanyak'
+            )
+        );
+    }
+
+
+    public function arsipDaftar($tahun, $bulan)
+    {
+        $kunjungans = Kunjungan::with('pengunjung')
+            ->whereYear(
+                'tanggal_kunjungan',
+                $tahun
+            )
+            ->whereMonth(
+                'tanggal_kunjungan',
+                $bulan
+            )
+            ->orderBy(
+                'tanggal_kunjungan',
+                'desc'
+            )
+            ->get();
+
+
+        $namaBulan = [
+            1 => 'Januari',
+            2 => 'Februari',
+            3 => 'Maret',
+            4 => 'April',
+            5 => 'Mei',
+            6 => 'Juni',
+            7 => 'Juli',
+            8 => 'Agustus',
+            9 => 'September',
+            10 => 'Oktober',
+            11 => 'November',
+            12 => 'Desember',
+        ];
+
+
+        $dataPengunjung = $kunjungans
+            ->groupBy('pengunjung_id')
+            ->sortByDesc(function ($items) {
+
+                return $items->count();
+
+            });
+
+
+        return view(
+            'pages.arsip.daftar',
+            compact(
+                'tahun',
+                'bulan',
+                'namaBulan',
+                'dataPengunjung'
+            )
         );
     }
 }

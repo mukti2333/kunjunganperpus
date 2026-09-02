@@ -6,211 +6,282 @@
 
 <style>
 
-    /* ==================================================
-       DASHBOARD
-    ================================================== */
-
-    body {
-        background: #fff7fa !important;
-    }
-
+    body,
     #content-wrapper {
         background: #fff7fa !important;
     }
 
 
-    /* ==================================================
-       JUDUL DASHBOARD
-    ================================================== */
-
-    .dashboard-title {
-        color: #000 !important;
-        font-weight: 700 !important;
+    .dashboard-page {
+        padding: 16px 24px 18px !important;
     }
 
 
-    /* ==================================================
-       TANGGAL
-    ================================================== */
+    .dashboard-header {
+        margin-bottom: 14px !important;
+    }
+
+
+    .dashboard-title {
+        color: #222 !important;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        margin: 0 !important;
+    }
+
 
     #currentDateDisplay {
         background: #d18eae !important;
-        color: #000 !important;
-
+        color: #ffffff !important;
         border: none !important;
-        border-radius: 5px !important;
-
-        font-size: 14px !important;
+        border-radius: 6px !important;
+        font-size: 11px !important;
         font-weight: 600 !important;
+        padding: 7px 11px !important;
     }
 
 
-    /* ==================================================
-       CARD STATISTIK
-    ================================================== */
+    .dashboard-stat-row {
+        margin-bottom: 2px !important;
+    }
+
+
+    .dashboard-stat-row > div {
+        margin-bottom: 14px !important;
+    }
+
 
     .dashboard-card {
         background: #ffffff !important;
-
         border: none !important;
-        border-left: 5px solid #d18eae !important;
+        border-left: 4px solid #d18eae !important;
+        border-radius: 8px !important;
 
-        border-radius: 6px !important;
+        box-shadow:
+            0 2px 7px
+            rgba(0, 0, 0, 0.05) !important;
 
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
-
-        transition: all 0.2s ease !important;
+        min-height: 88px !important;
+        transition: 0.2s ease !important;
     }
 
 
     .dashboard-card:hover {
         transform: translateY(-2px);
 
-        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12) !important;
+        box-shadow:
+            0 4px 10px
+            rgba(0, 0, 0, 0.08) !important;
     }
 
 
-    /* ==================================================
-       JUDUL CARD
-    ================================================== */
+    .dashboard-card .card-body {
+        padding: 14px 18px !important;
+    }
+
 
     .dashboard-card-title {
-        color: #c56f95 !important;
-
-        font-size: 12px !important;
+        color: #777 !important;
+        font-size: 11px !important;
         font-weight: 700 !important;
-
         text-transform: uppercase;
+        margin-bottom: 6px !important;
     }
 
-
-    /* ==================================================
-       ANGKA
-    ================================================== */
 
     .dashboard-card-number {
-        color: #000 !important;
-
-        font-size: 20px !important;
+        color: #222 !important;
+        font-size: 22px !important;
         font-weight: 700 !important;
+        line-height: 1.2 !important;
     }
 
-
-    /* ==================================================
-       ICON CARD
-    ================================================== */
 
     .dashboard-card-icon {
         color: #d18eae !important;
-
-        font-size: 30px !important;
+        font-size: 25px !important;
     }
 
 
-    /* ==================================================
-       CARD GRAFIK
-    ================================================== */
+    .chart-row {
+        margin-top: 0 !important;
+    }
+
 
     .chart-card {
         background: #ffffff !important;
-
         border: none !important;
+        border-radius: 8px !important;
 
-        border-radius: 6px !important;
+        box-shadow:
+            0 2px 7px
+            rgba(0, 0, 0, 0.05) !important;
 
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        overflow: hidden !important;
+        margin-bottom: 0 !important;
     }
 
 
-    /* ==================================================
-       HEADER GRAFIK
-    ================================================== */
-
     .chart-card .card-header {
         background: #dfb4c8 !important;
-
-        border-bottom: 1px solid rgba(255, 255, 255, 0.8) !important;
-
-        padding: 15px 20px !important;
+        border: none !important;
+        padding: 10px 16px !important;
     }
 
 
     .chart-card .card-header h6 {
-        color: #000 !important;
-
+        color: #222 !important;
+        font-size: 15px !important;
         font-weight: 700 !important;
+        margin: 0 !important;
     }
 
 
     .chart-card .card-header i {
-        color: #000 !important;
+        color: #222 !important;
+        font-size: 14px !important;
     }
 
 
-    /* ==================================================
-       KETERANGAN GRAFIK
-    ================================================== */
-
-    .chart-card .text-muted {
-        color: #555 !important;
+    .chart-card .card-body {
+        padding: 14px 20px 12px !important;
     }
 
 
-    /* ==================================================
-       HR
-    ================================================== */
+    .chart-container {
+        position: relative;
+        width: 100%;
+        height: 240px !important;
+    }
 
-    .chart-card hr {
-        border-top: 1px solid #dfb4c8 !important;
+
+    .chart-container canvas {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+
+    .chart-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        margin-top: 8px !important;
+        padding-top: 9px !important;
+
+        border-top: 1px solid #eeeeee;
+
+        color: #666 !important;
+        font-size: 12px !important;
+    }
+
+
+    .chart-info strong {
+        color: #c56f95 !important;
+        font-weight: 700 !important;
+    }
+
+
+    @media (max-width: 768px) {
+
+        .dashboard-page {
+            padding: 15px 18px !important;
+        }
+
+
+        .dashboard-title {
+            font-size: 20px !important;
+        }
+
+
+        .chart-container {
+            height: 220px !important;
+        }
+
+
+        .chart-info {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+    }
+
+
+    @media (max-width: 576px) {
+
+        .dashboard-page {
+            padding: 14px 15px !important;
+        }
+
+
+        .dashboard-title {
+            font-size: 19px !important;
+        }
+
+
+        #currentDateDisplay {
+            margin-top: 8px;
+        }
+
+
+        .chart-container {
+            height: 200px !important;
+        }
+
     }
 
 </style>
 
 
-<div class="container-fluid">
+<div class="container-fluid dashboard-page">
 
 
-    <!-- ==================================================
-         JUDUL
-    ================================================== -->
+    <div
+        class="
+            dashboard-header
+            d-sm-flex
+            align-items-center
+            justify-content-between
+        "
+    >
 
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-
-        <h1 class="h3 mb-0 dashboard-title">
+        <h1 class="dashboard-title">
             Kunjungan Perpustakaan
         </h1>
 
-        <span class="badge p-2"
-              id="currentDateDisplay">
-        </span>
+
+        <span
+            class="badge"
+            id="currentDateDisplay"
+        ></span>
 
     </div>
 
 
-    <!-- ==================================================
-         CARD STATISTIK
-    ================================================== -->
-
-    <div class="row">
+    <div class="row dashboard-stat-row">
 
 
-        <!-- TOTAL HARI INI -->
+        <div class="col-xl-6 col-md-6">
 
-        <div class="col-xl-6 col-md-6 mb-4">
-
-            <div class="card dashboard-card h-100 py-2"
-                 onclick="alert('Total Kunjungan Hari Ini: {{ $totalHariIni }} Orang')"
-                 style="cursor: pointer;">
+            <div class="card dashboard-card h-100">
 
                 <div class="card-body">
 
-                    <div class="row no-gutters align-items-center">
+                    <div
+                        class="
+                            row
+                            no-gutters
+                            align-items-center
+                        "
+                    >
 
                         <div class="col mr-2">
 
-                            <div class="dashboard-card-title mb-1">
+                            <div class="dashboard-card-title">
                                 Total Kunjungan Hari Ini
                             </div>
+
 
                             <div class="dashboard-card-number">
                                 {{ $totalHariIni }} Orang
@@ -221,7 +292,13 @@
 
                         <div class="col-auto">
 
-                            <i class="fas fa-users dashboard-card-icon"></i>
+                            <i
+                                class="
+                                    fas
+                                    fa-users
+                                    dashboard-card-icon
+                                "
+                            ></i>
 
                         </div>
 
@@ -234,23 +311,26 @@
         </div>
 
 
-        <!-- TOTAL MINGGU INI -->
+        <div class="col-xl-6 col-md-6">
 
-        <div class="col-xl-6 col-md-6 mb-4">
-
-            <div class="card dashboard-card h-100 py-2"
-                 onclick="alert('Total Kunjungan Minggu Ini: {{ $totalMingguIni }} Orang')"
-                 style="cursor: pointer;">
+            <div class="card dashboard-card h-100">
 
                 <div class="card-body">
 
-                    <div class="row no-gutters align-items-center">
+                    <div
+                        class="
+                            row
+                            no-gutters
+                            align-items-center
+                        "
+                    >
 
                         <div class="col mr-2">
 
-                            <div class="dashboard-card-title mb-1">
+                            <div class="dashboard-card-title">
                                 Total Kunjungan Minggu Ini
                             </div>
+
 
                             <div class="dashboard-card-number">
                                 {{ $totalMingguIni }} Orang
@@ -261,7 +341,13 @@
 
                         <div class="col-auto">
 
-                            <i class="fas fa-calendar-week dashboard-card-icon"></i>
+                            <i
+                                class="
+                                    fas
+                                    fa-calendar-week
+                                    dashboard-card-icon
+                                "
+                            ></i>
 
                         </div>
 
@@ -273,27 +359,28 @@
 
         </div>
 
+
     </div>
 
 
-    <!-- ==================================================
-         GRAFIK
-    ================================================== -->
+    <div class="row chart-row">
 
-    <div class="row">
+        <div class="col-lg-12">
 
-        <div class="col-lg-12 mb-4">
-
-            <div class="card chart-card shadow mb-4">
+            <div class="card chart-card">
 
 
-                <!-- HEADER GRAFIK -->
+                <div class="card-header">
 
-                <div class="card-header py-3">
+                    <h6>
 
-                    <h6 class="m-0">
-
-                        <i class="fas fa-chart-line mr-2"></i>
+                        <i
+                            class="
+                                fas
+                                fa-chart-line
+                                mr-2
+                            "
+                        ></i>
 
                         Grafik Kunjungan Minggu Ini
 
@@ -302,47 +389,34 @@
                 </div>
 
 
-                <!-- BODY GRAFIK -->
-
                 <div class="card-body">
 
 
-                    <div style="height: 280px;">
+                    <div class="chart-container">
 
-                        <canvas id="chartKunjungan"></canvas>
+                        <canvas
+                            id="chartKunjungan"
+                        ></canvas>
 
                     </div>
 
 
-                    <hr>
+                    <div class="chart-info">
 
+                        <div>
 
-                    <!-- KETERANGAN -->
+                            <strong>Periode:</strong>
 
-                    <div class="row">
-
-                        <div class="col-md-6">
-
-                            <small class="text-muted">
-
-                                <strong>Sumbu X:</strong>
-
-                                Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu
-
-                            </small>
+                            Senin - Minggu
 
                         </div>
 
 
-                        <div class="col-md-6 text-md-right">
+                        <div>
 
-                            <small class="text-muted">
+                            <strong>Keterangan:</strong>
 
-                                <strong>Sumbu Y:</strong>
-
-                                Jumlah Pengunjung
-
-                            </small>
+                            Jumlah Kunjungan Per Hari
 
                         </div>
 
@@ -356,6 +430,7 @@
         </div>
 
     </div>
+
 
 </div>
 
@@ -367,87 +442,106 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+
 <script>
 
-    /* ==================================================
-       TANGGAL DAN JAM
-    ================================================== */
-
-    function tampilkanTanggal() {
-
-        var now = new Date();
-
-        var hari = [
-            'Minggu',
-            'Senin',
-            'Selasa',
-            'Rabu',
-            'Kamis',
-            'Jumat',
-            'Sabtu'
-        ];
-
-        var bulan = [
-            'Januari',
-            'Februari',
-            'Maret',
-            'April',
-            'Mei',
-            'Juni',
-            'Juli',
-            'Agustus',
-            'September',
-            'Oktober',
-            'November',
-            'Desember'
-        ];
+document.addEventListener(
+    'DOMContentLoaded',
+    function () {
 
 
-        var tanggal =
-            hari[now.getDay()] +
-            ', ' +
-            now.getDate() +
-            ' ' +
-            bulan[now.getMonth()] +
-            ' ' +
-            now.getFullYear();
+        function tampilkanTanggal() {
+
+            var now = new Date();
 
 
-        var jam =
-            now.getHours().toString().padStart(2, '0') +
-            ':' +
-            now.getMinutes().toString().padStart(2, '0');
+            var hari = [
+
+                'Minggu',
+                'Senin',
+                'Selasa',
+                'Rabu',
+                'Kamis',
+                'Jumat',
+                'Sabtu'
+
+            ];
 
 
-        document.getElementById('currentDateDisplay').textContent =
-            tanggal + ' | ' + jam + ' WIB';
+            var bulan = [
 
-    }
+                'Januari',
+                'Februari',
+                'Maret',
+                'April',
+                'Mei',
+                'Juni',
+                'Juli',
+                'Agustus',
+                'September',
+                'Oktober',
+                'November',
+                'Desember'
+
+            ];
 
 
-    /* ==================================================
-       GRAFIK
-    ================================================== */
+            var tanggal =
 
-    $(document).ready(function () {
+                hari[now.getDay()]
+
+                + ', '
+
+                + now.getDate()
+
+                + ' '
+
+                + bulan[now.getMonth()]
+
+                + ' '
+
+                + now.getFullYear();
+
+
+            var display = document.getElementById(
+                'currentDateDisplay'
+            );
+
+
+            if (display) {
+
+                display.textContent = tanggal;
+
+            }
+
+        }
+
 
         tampilkanTanggal();
 
 
-        var ctx = document
-            .getElementById('chartKunjungan')
-            .getContext('2d');
+        var canvas = document.getElementById(
+            'chartKunjungan'
+        );
+
+
+        if (!canvas) {
+            return;
+        }
+
+
+        var ctx = canvas.getContext('2d');
 
 
         new Chart(ctx, {
 
             type: 'line',
 
+
             data: {
 
-                /* NAMA HARI INDONESIA */
-
                 labels: [
+
                     'Senin',
                     'Selasa',
                     'Rabu',
@@ -455,44 +549,44 @@
                     'Jumat',
                     'Sabtu',
                     'Minggu'
+
                 ],
 
 
-                datasets: [{
+                datasets: [
 
-                    label: 'Jumlah Kunjungan',
+                    {
 
-                    data: @json($dataGrafik),
+                        label: 'Jumlah Kunjungan',
 
+                        data: @json($dataGrafik),
 
-                    /* WARNA PINK */
+                        borderColor: '#d18eae',
 
-                    borderColor: '#d18eae',
+                        backgroundColor:
+                            'rgba(223, 180, 200, 0.18)',
 
-                    backgroundColor: 'rgba(223, 180, 200, 0.25)',
+                        borderWidth: 2,
 
-                    borderWidth: 3,
+                        tension: 0.4,
 
-                    tension: 0.3,
+                        fill: true,
 
-                    fill: true,
+                        pointBackgroundColor:
+                            '#d18eae',
 
+                        pointBorderColor:
+                            '#ffffff',
 
-                    /* TITIK GRAFIK */
+                        pointBorderWidth: 2,
 
-                    pointBackgroundColor: '#d18eae',
+                        pointRadius: 4,
 
-                    pointBorderColor: '#ffffff',
+                        pointHoverRadius: 6
 
-                    pointBorderWidth: 2,
+                    }
 
-                    pointRadius: 7,
-
-                    pointHoverRadius: 10,
-
-                    pointHoverBorderWidth: 3
-
-                }]
+                ]
 
             },
 
@@ -510,15 +604,24 @@
 
                         beginAtZero: true,
 
+
                         ticks: {
 
-                            stepSize: 1
+                            precision: 0,
+
+                            stepSize: 1,
+
+                            font: {
+                                size: 11
+                            }
 
                         },
 
+
                         grid: {
 
-                            color: 'rgba(0, 0, 0, 0.05)'
+                            color:
+                                'rgba(0, 0, 0, 0.05)'
 
                         }
 
@@ -526,6 +629,15 @@
 
 
                     x: {
+
+                        ticks: {
+
+                            font: {
+                                size: 11
+                            }
+
+                        },
+
 
                         grid: {
 
@@ -549,49 +661,27 @@
 
                     tooltip: {
 
-                        backgroundColor: '#d18eae',
+                        backgroundColor:
+                            '#d18eae',
 
-                        titleFont: {
-
-                            size: 14,
-
-                            weight: 'bold'
-
-                        },
-
-                        bodyFont: {
-
-                            size: 13
-
-                        },
-
-                        padding: 12,
-
-                        cornerRadius: 8,
-
-                        displayColors: false,
+                        displayColors:
+                            false,
 
 
                         callbacks: {
 
-                            label: function (context) {
+                            label:
+                                function(context) {
 
-                                return context.parsed.y + ' Orang';
+                                    return
+                                        context.parsed.y
+                                        + ' Orang';
 
-                            }
+                                }
 
                         }
 
                     }
-
-                },
-
-
-                animation: {
-
-                    duration: 1000,
-
-                    easing: 'easeOutQuart'
 
                 }
 
@@ -599,7 +689,10 @@
 
         });
 
-    });
+
+    }
+
+);
 
 </script>
 
